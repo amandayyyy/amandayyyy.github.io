@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanda | Data Scientist & Strategic Ops Analyst</title>
+<meta name="description" content="Portfolio of Amanda, data science, education equity research, and workforce ed-tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10152A;
+    --bg-alt: #1A2140;
+    --bg-card: #1F2A4E;
+    --accent-pink: #FF5DA8;
+    --accent-pink-dim: #D93E8C;
+    --accent-teal: #4FA8A0;
+    --text-primary: #EDEEF2;
+    --text-muted: #98A2BE;
+    --border: rgba(237,238,242,0.12);
+    --border-strong: rgba(237,238,242,0.22);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(16,21,42,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .brand{
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-decoration:none;
+    color: var(--text-primary);
+  }
+  .brand .dot{ color: var(--accent-pink); }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{
+    color: var(--accent-pink);
+    border-bottom-color: var(--accent-pink);
+  }
+  .nav-links a:focus-visible{ outline: 2px solid var(--accent-teal); outline-offset: 4px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before{
+    content: "";
+    position: absolute;
+    top: -180px;
+    right: -160px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(255,93,168,0.32) 0%, rgba(255,93,168,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero .wrap{ position: relative; z-index: 1; }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent-teal);
+    background: rgba(79,168,160,0.08);
+    border: 1px solid rgba(79,168,160,0.3);
+    border-radius: 4px;
+    padding: 5px 12px;
+    margin-bottom: 28px;
+  }
+  .tag::before{ content:"//"; color: var(--accent-teal); opacity: 0.6; }
+
+  h1.hero-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.12;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h1.hero-title .accent{ color: var(--accent-pink); }
+
+  .hero-sub{
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 0 36px;
+  }
+
+  .hero-annotation{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--accent-pink);
+    padding-left: 16px;
+    max-width: 520px;
+    margin-bottom: 8px;
+  }
+  .hero-annotation .k{ color: var(--accent-pink); }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 90px 0; border-top: 1px solid var(--border); }
+  .section-eyebrow{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .section-eyebrow::before{ content:"// "; color: var(--text-muted); }
+
+  h2.section-title{
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin: 0 0 40px;
+    font-weight: 600;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about-copy p{
+    margin: 0 0 20px;
+    font-size: 1.02rem;
+    color: var(--text-primary);
+  }
+  .about-copy p.lede{
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+  .about-copy strong{ color: var(--accent-pink); font-weight: 600; }
+
+  .side-card{
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .side-card h3{
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: rgba(255,93,168,0.12);
+    border: 1px solid rgba(255,93,168,0.35);
+    color: var(--accent-pink);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .chip.teal{
+    background: rgba(79,168,160,0.1);
+    border-color: rgba(79,168,160,0.3);
+    color: var(--accent-teal);
+  }
+
+  .aside-note{
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .aside-note .mono-lead{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent-teal);
+    display:block;
+    margin-bottom: 8px;
+  }
+
+  /* ---------- WORK (shell) ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .project-card{
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    min-height: 220px;
+  }
+  .project-card .idx{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .project-card h3{
+    font-family: var(--display);
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .project-card p{
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+    flex-grow: 1;
+  }
+  .status-chip{
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px dashed var(--border-strong);
+    color: var(--text-muted);
+  }
+
+  /* ---------- CONTACT (shell) ---------- */
+  .contact-grid{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .contact-link{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    text-decoration:none;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-link:hover, .contact-link:focus-visible{
+    border-color: var(--accent-pink);
+    transform: translateY(-2px);
+  }
+  .contact-link:focus-visible{ outline: 2px solid var(--accent-teal); outline-offset: 3px; }
+  .contact-link .lbl{ color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
+
+  footer{
+    padding: 40px 0 60px;
+    text-align:center;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns: 1fr; }
+    .nav-links{ gap: 16px; }
+    .nav-inner{ padding: 16px 20px; }
+    .wrap{ padding: 0 20px; }
+    section{ padding: 64px 0; }
+    .hero{ padding: 90px 0 70px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">AMANDA<span class="dot">.</span>DS</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap">
+      <span class="tag">available for data science &amp; analytics roles</span>
+      <h1 class="hero-title">Data that argues<br>for people, <span class="accent">not just about them.</span></h1>
+      <p class="hero-sub">I'm Amanda. Strategic operations analyst, almost-finished data scientist, and the person who gets suspicious when a stat looks too clean.</p>
+      <div class="hero-annotation">
+        <span class="k">// finding:</span> the most interesting number in my capstone research isn't in either dataset. it's the 50 Colorado counties that neither one counted at all.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-eyebrow">about</div>
+      <h2 class="section-title">The short version and the true version.</h2>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="lede">Short version: I'm a Senior Strategic Operations Analyst in workforce ed-tech, finishing a Master's in Data Science, and stubborn about the idea that data should make a case for someone, not just describe them.</p>
+
+          <p>The true version is a lot messier, and honestly, a lot more fun. My résumé reads like a fever dream. Overnight freight. Dental assisting. Academic and financial aid advising. I owned a daycare at one point. Quality assurance. A few other stops I'm skipping for time. None of that looks like a straight line into data science, because it wasn't one. But somehow, in every single job, I found the broken process and figured out how to fix it with data, long before I actually had the vocabulary to call it that.</p>
+
+          <p>Right now that instinct lives inside Guild, an employer-funded education benefit platform. It means I spend my days thinking about how workforce education actually reaches people, and where it quietly doesn't.</p>
+
+          <p>Outside of work, I volunteer with <strong>Colorado FIRST Robotics</strong>, coaching teams and watching what STEM access really looks like at the county level. I also volunteer inside a <strong>women's correctional facility</strong>, supporting education programs there. Those two rooms, a robotics pit and a classroom behind a locked door, don't get talked about together very often. My capstone research says they should be. It's a trilogy tracing young women's access to K-12 STEM, women's incarceration and education outcomes in Colorado, and where education functions as real intervention between the two.</p>
+
+          <p>I lead with the "why" on purpose. The data can tell you what happened. It takes a point of view to explain why it matters, and I'd rather be the analyst who names the uncomfortable finding out loud than the one who smooths it into something cleaner than it is.</p>
+        </div>
+
+        <div class="about-side">
+          <div class="side-card">
+            <h3>tools I actually use</h3>
+            <div class="tag-row">
+              <span class="chip">SQL</span>
+              <span class="chip">Snowflake</span>
+              <span class="chip">Looker</span>
+              <span class="chip">Salesforce</span>
+              <span class="chip teal">Claude Code</span>
+              <span class="chip teal">Cursor</span>
+              <span class="chip">Python</span>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>off the clock</h3>
+            <p class="aside-note">
+              <span class="mono-lead">// context, not padding</span>
+              Competitive cribbage player. Red Rocks regular. Hot springs road-trip planner. Currently enjoying an "independent-life era" now that my son just turned 21, which is its own kind of data point.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK (shell for now) ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-eyebrow">work / projects</div>
+      <h2 class="section-title">The capstone trilogy. Full write-ups landing soon.</h2>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <span class="idx">01</span>
+          <h3>Who Gets to Build the Robot?</h3>
+          <p>Young women's access to K-12 STEM programs in Colorado, using FIRST Robotics participation data. Including a finding that didn't behave the way it was supposed to.</p>
+          <span class="status-chip">full write-up in progress</span>
+        </div>
+        <div class="project-card">
+          <span class="idx">02</span>
+          <h3>The Room Behind the Room</h3>
+          <p>Women's incarceration and education outcomes in Colorado. What access to learning looks like on the other side of a locked door.</p>
+          <span class="status-chip">full write-up in progress</span>
+        </div>
+        <div class="project-card">
+          <span class="idx">03</span>
+          <h3>Education as Intervention</h3>
+          <p>Bringing the first two stories together: where education access functions as the actual intervention point between opportunity and outcome.</p>
+          <span class="status-chip">full write-up in progress</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT (shell for now) ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-eyebrow">contact</div>
+      <h2 class="section-title">Let's talk about your data problem.</h2>
+
+      <div class="contact-grid">
+        <a class="contact-link" href="mailto:you@example.com">
+          <span>
+            <span class="lbl">email</span><br>
+            you@example.com
+          </span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">
+          <span>
+            <span class="lbl">linkedin</span><br>
+            /in/your-handle
+          </span>
+        </a>
+        <a class="contact-link" href="https://github.com/your-handle" target="_blank" rel="noopener">
+          <span>
+            <span class="lbl">github</span><br>
+            /your-handle
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  built with data, coffee, and a healthy suspicion of clean narratives.
+</footer>
+
+</body>
+</html>
