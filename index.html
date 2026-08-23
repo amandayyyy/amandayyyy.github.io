@@ -244,7 +244,44 @@
     margin-bottom: 8px;
   }
 
-  /* ---------- WORK (shell) ---------- */
+  /* ---------- WORK ---------- */
+  .work-heading-row{
+    display:flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 40px;
+  }
+  .work-heading-row .section-title{ margin-bottom: 0; }
+  .repo-link{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent-pink);
+    text-decoration:none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+  }
+  .repo-link:hover, .repo-link:focus-visible{ border-bottom-color: var(--accent-pink); }
+  .repo-link:focus-visible{ outline: 2px solid var(--accent-teal); outline-offset: 4px; }
+
+  .work-subhead{
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    margin: 0 0 22px;
+  }
+  .work-subhead span{
+    font-family: var(--mono);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--text-muted);
+  }
+
   .project-grid{
     display:grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -276,6 +313,13 @@
     margin: 0;
     flex-grow: 1;
   }
+  .card-foot{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
   .status-chip{
     align-self: flex-start;
     font-family: var(--mono);
@@ -287,6 +331,22 @@
     border: 1px dashed var(--border-strong);
     color: var(--text-muted);
   }
+  .status-chip.complete{
+    border: 1px solid rgba(79,168,160,0.35);
+    background: rgba(79,168,160,0.1);
+    color: var(--accent-teal);
+  }
+  .card-link{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-decoration:none;
+    color: var(--accent-pink);
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .card-link:hover, .card-link:focus-visible{ border-bottom-color: var(--accent-pink); }
+  .card-link.muted{ color: var(--text-muted); }
+  .card-link.muted:hover, .card-link.muted:focus-visible{ border-bottom-color: var(--text-muted); }
 
   /* ---------- CONTACT (shell) ---------- */
   .contact-grid{
@@ -404,30 +464,110 @@
     </div>
   </section>
 
-  <!-- ================= WORK (shell for now) ================= -->
+  <!-- ================= WORK ================= -->
   <section id="work">
     <div class="wrap">
       <div class="section-eyebrow">work / projects</div>
-      <h2 class="section-title">The capstone trilogy. Full write-ups landing soon.</h2>
+      <div class="work-heading-row">
+        <h2 class="section-title">The capstone trilogy, plus seven more from along the way.</h2>
+        <a class="repo-link" href="https://github.com/amandayyyy/portfolio" target="_blank" rel="noopener">→ full repo on GitHub</a>
+      </div>
 
+      <h3 class="work-subhead">Capstone research <span>— in progress</span></h3>
       <div class="project-grid">
         <div class="project-card">
           <span class="idx">01</span>
           <h3>Who Gets to Build the Robot?</h3>
           <p>Young women's access to K-12 STEM programs in Colorado, using FIRST Robotics participation data. Including a finding that didn't behave the way it was supposed to.</p>
-          <span class="status-chip">full write-up in progress</span>
+          <div class="card-foot">
+            <span class="status-chip">full write-up in progress</span>
+            <a class="card-link muted" href="https://github.com/amandayyyy/portfolio/tree/main/who-gets-to-build-the-robot" target="_blank" rel="noopener">repo notes →</a>
+          </div>
         </div>
         <div class="project-card">
           <span class="idx">02</span>
           <h3>The Room Behind the Room</h3>
           <p>Women's incarceration and education outcomes in Colorado. What access to learning looks like on the other side of a locked door.</p>
-          <span class="status-chip">full write-up in progress</span>
+          <div class="card-foot">
+            <span class="status-chip">full write-up in progress</span>
+            <a class="card-link muted" href="https://github.com/amandayyyy/portfolio/tree/main/the-room-behind-the-room" target="_blank" rel="noopener">repo notes →</a>
+          </div>
         </div>
         <div class="project-card">
           <span class="idx">03</span>
           <h3>Education as Intervention</h3>
           <p>Bringing the first two stories together: where education access functions as the actual intervention point between opportunity and outcome.</p>
-          <span class="status-chip">full write-up in progress</span>
+          <div class="card-foot">
+            <span class="status-chip">full write-up in progress</span>
+            <a class="card-link muted" href="https://github.com/amandayyyy/portfolio/tree/main/education-as-intervention" target="_blank" rel="noopener">repo notes →</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="work-subhead" style="margin-top:56px;">Prior coursework &amp; applied projects</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <span class="idx">04</span>
+          <h3>Movie Recommender System</h3>
+          <p>Item-item collaborative filtering on 100K MovieLens ratings — no genres, no cast lists, just cosine similarity and the aggregate taste of 610 strangers. Type in a movie, get ten more that actually fit.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/movie-recommender-system" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">05</span>
+          <h3>Kia &amp; Hyundai Auto Theft Trends</h3>
+          <p>A data story built for city leadership: is the 2022 Kia Boyz theft spike a general crime wave, or a structural flaw in two specific vehicle makes? Six chart types, one policy recommendation, zero exaggerated percentages.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/kia-hyundai-auto-theft-trends" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">06</span>
+          <h3>ALS Patient Subtype Clustering</h3>
+          <p>K-means and PCA on clinical data from 2,223 ALS patients — looking for natural subgroups a clinician could actually use, not just clusters that look nice on a plot.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/als-patient-clustering" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">07</span>
+          <h3>Gender Pay Gap &amp; Occupational Parity</h3>
+          <p>Eight years of BLS data plus a Kaggle wage dataset, regressed to test whether the wage gap predicts how few women work in a field — or whether that's backwards.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/gender-pay-gap-analysis" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">08</span>
+          <h3>MLB Attendance &amp; Fan Engagement</h3>
+          <p>Regression on a season of Dodgers attendance data, built around one specific, slightly annoyed question: bobblehead nights work this well — so why isn't anyone using that to get more women in the stands?</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/mlb-attendance-fan-engagement" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">09</span>
+          <h3>In-Home Daycare Affordability</h3>
+          <p>An infographic and dashboard making the case that licensed in-home daycare is both cheaper for families and a real income path for stay-at-home parents, built from the National Database of Childcare Prices.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/childcare-affordability-data-story" target="_blank" rel="noopener">view code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="idx">10</span>
+          <h3>Big Data ML Pipeline</h3>
+          <p>A Random Forest model predicting board game ratings, running on Spark and Hive with results written back to HBase — the one project here that isn't pandas in a trench coat.</p>
+          <div class="card-foot">
+            <span class="status-chip complete">complete</span>
+            <a class="card-link" href="https://github.com/amandayyyy/portfolio/tree/main/big-data-spark-hbase-pipeline" target="_blank" rel="noopener">view code →</a>
+          </div>
         </div>
       </div>
     </div>
